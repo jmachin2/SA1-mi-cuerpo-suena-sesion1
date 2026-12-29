@@ -107,3 +107,12 @@ Las ilustraciones y audios de la raíz, y el HTML de las sesiones 1 y 2, **se ma
 - **2026-11-15 (mejora):** rediseño interactivo y visual de la sesión 4, con menos texto visible y tareas corporales accionables. No afecta a S1–S3.
 - **2026-11-15:** sesión 4 creada, portada enlazada, recursos de la letra P localizados en Drive; falta verificar GitHub Pages y transferir MP3 local, si procede.
 - **2026-11-03:** documentación inicial del estado y del procedimiento de actualización segura, sin cambios pedagógicos ni reestructuración de los recursos.
+
+
+## Segundo trimestre — SA2: Juntos hacemos música (29/12/2026)
+
+- Nueva entrada `sa2/index.html` desde la portada raíz; se conservan las sesiones 1–4 sin modificar sus archivos.
+- Semanas S17–S26 conforme a la Semana Vista de Música: 9 sesiones nucleares y S23 de recuperación. Seis pasos de 45 min en total en cada clase: ritmo (5), voz (5), enseñanza y práctica (10), cuaderno (5), arreglo (17), evidencia (3).
+- `sa2/sesiones.js` contiene contenidos y recursos de la planificación; `sa2/sa2.css` contiene estilos. Vídeos de YouTube mediante reproductor oficial de carga voluntaria, con enlace alternativo; enlaces a fuentes externas no YouTube. No se descargan ni se reproducen automáticamente grabaciones.
+- `sa2/Cuaderno_de_Musica_1_Primaria_2_trimestre.pdf`: versión de 18 páginas, fichas P1–P9, cancionero, repertorio complementario y guía. Se enlaza la página pertinente de cada semana.
+- Fuente: [Semana Vista Música](https://docs.google.com/document/d/1GPl2pEOgrDsp7VYnSZ5mVBlu48E9jh7lvO6kPQGfHh8/edit). No se registran datos del alumnado en la web. Verificar despliegue, permisos de reproducción de YouTube y navegador PDF en el aula.
