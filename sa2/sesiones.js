@@ -435,6 +435,12 @@ const sessions=[
     "ev": "Evidencia: Demuestra progreso en muestra individual y explica mejora (3.1 formativa, 4.3).",
     "links": [
       {
+        "title": "Vídeo de repaso · Semana 26",
+        "url": "https://www.youtube.com/watch?v=q_6PIfzP9gM",
+        "use": "Recurso añadido para la escucha y práctica de repaso; la comprobación individual se realiza después sin grabación.",
+        "onlyStep": 2
+      },
+      {
         "title": "Pulso 80 bpm",
         "url": "https://www.youtube.com/watch?v=Hpu9qpS2IrM",
         "use": "calentamiento opcional; evaluación con nuevo patrón y eco sin grabación"
@@ -475,7 +481,7 @@ const stages=["Ritmo","Voz","Escucho y practico","Mi cuaderno","Hacemos música"
 const times=[5,5,10,5,17,3]; let selected=null,step=0;
 function phaseClass(s){return s.week===17?"inicio":s.week>=25?"cierre":"desarrollo"}
 for(const s of sessions){let a=el("a","card");a.href="#s"+s.week;a.append(el("span","phase-tag "+phaseClass(s),s.phase.split("|")[0].trim()+" · S"+s.week),el("h3","",s.title),el("p","",s.definition),el("p","",s.date+" · "+(s.page?"P"+s.page:"Recuperación P1–P6")),el("span","end","Abrir sesión →"));byId("cards").append(a)}
-function mediaList(s){let container=el("div","resources");for(const l of s.links){let card=el("article","resource");card.append(el("h3","",l.title),el("p","",l.use));let u=new URL(l.url),id=u.hostname==="www.youtube.com"?u.searchParams.get("v"):null;if(id&&/^[\w-]{11}$/.test(id)){card.append(buildVideoButton(id,l.title),link(l.url,"Abrir en YouTube ↗"))}else{card.append(link(l.url,"Abrir recurso original ↗","button secondary"))}container.append(card)}return container}
+function mediaList(s){let container=el("div","resources");for(const l of s.links){if(l.onlyStep!==undefined&&l.onlyStep!==step)continue;let card=el("article","resource");card.append(el("h3","",l.title),el("p","",l.use));let u=new URL(l.url),id=u.hostname==="www.youtube.com"?u.searchParams.get("v"):null;if(id&&/^[\w-]{11}$/.test(id)){card.append(buildVideoButton(id,l.title),link(l.url,"Abrir en YouTube ↗"))}else{card.append(link(l.url,"Abrir recurso original ↗","button secondary"))}container.append(card)}return container}
 function makeVideo(id,title){const f=el("iframe","video");f.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";f.title=title;f.allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.dataset.resource=id;return f}
 function buildVideoButton(id,title){let b=el("button","","▶ Cargar vídeo");b.type="button";b.onclick=()=>{document.querySelectorAll("iframe.video").forEach(f=>f.replaceWith(buildVideoButton(f.dataset.resource,f.title)));b.replaceWith(makeVideo(id,title))};return b}
 function teacherView(s){let t=byId("teacher-body");t.replaceChildren();for(const [heading,body] of [["Contenido musical",s.content],["Materiales",s.material],["Cuaderno",s.note.replace(/^Cuaderno[^:]*:/,"")],["Hito",s.hito.replace(/^Hito: /,"")],["Evidencia",s.ev.replace(/^Evidencia: /,"")],["Repertorio canario",s.canario]]){let p=el("p");p.append(el("strong","",heading+": "),document.createTextNode(body));t.append(p)}t.append(link("https://docs.google.com/document/d/1GPl2pEOgrDsp7VYnSZ5mVBlu48E9jh7lvO6kPQGfHh8/edit","Ver semana vista completa ↗"))}
