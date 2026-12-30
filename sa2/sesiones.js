@@ -11,9 +11,15 @@ const sessions=[
     "ev": "Evidencia: Mantiene cuatro pulsos en dos rondas y responde a señales (3.1).",
     "links": [
       {
-        "title": "Vídeo de práctica del pulso · Semana 17",
+        "title": "Pico, pico · juego oral canario",
         "url": "https://www.youtube.com/watch?v=n5RuQ_8sFI8",
-        "use": "Recurso añadido para la escucha y la práctica del pulso, seleccionado por el docente.",
+        "use": "Escuchar y recitar; mantener el pulso con toques suaves.",
+        "onlyStep": 2
+      },
+      {
+        "title": "La polca de don Gato",
+        "url": "https://www.youtube.com/watch?v=q_6PIfzP9gM",
+        "use": "Marcar el pulso con los pies; cambiar a palmas sin acelerar y parar a la señal.",
         "onlyStep": 2
       },
       {
@@ -46,7 +52,7 @@ const sessions=[
     "steps": [
       "Da cuatro pasos iguales. Cambia de palmas a muslos sin perder el pulso.",
       "Eco cantado: escucha dos alturas y responde.",
-      "Marca cuatro pulsos con la marcha. Después cambia el sonido, no el pulso.",
+      "Recita una versión de Pico, pico sobre un pulso regular. Escucha La polca de don Gato: pasa de pies a palmas sin cambiar el pulso.",
       "Señala los cuatro círculos. Repite con otro sonido.",
       "Acordamos señales de entrada y parada. Acompaña una frase con pulso regular.",
       "Demuestra cuatro pulsos en dos rondas y para a la señal."
@@ -57,10 +63,32 @@ const sessions=[
       "●",
       "●"
     ],
-    "canario": "Pico, pico, melorico: recitar sobre cuatro pulsos con toques suaves. Alternativa a una ronda de pulso.",
-    "canPage": 11,
+    "canario": "Dos versiones de Pico, pico y La polca de don Gato: recitar, escuchar y mantener un pulso común.",
+    "canPage": 16,
     "page": 1,
-    "material": "Tarjetas de pulso, señales, canción introductoria."
+    "material": "Tarjetas de pulso, señales, canción introductoria.",
+    "verses": [
+      {
+        "title": "Primera versión · Pico, pico, menorico",
+        "lines": [
+          "Pico, pico, menorico,",
+          "de la vaca al veinticinco.",
+          "Tengo un buey que sabe arar,",
+          "también sabe trompicar,",
+          "dar la vuelta a la redonda,",
+          "este dedo que se esconda."
+        ]
+      },
+      {
+        "title": "Segunda versión — Tradición oral familiar",
+        "lines": [
+          "Pico, pico, melorico,",
+          "¿dónde vas tú tan bonito?",
+          "A la era de mi abuela.",
+          "¡Un, dos, tres, fuera!"
+        ]
+      }
+    ]
   },
   {
     "week": 18,
@@ -493,7 +521,7 @@ function buildVideoButton(id,title){let b=el("button","","▶ Cargar vídeo");b.
 function teacherView(s){let t=byId("teacher-body");t.replaceChildren();for(const [heading,body] of [["Contenido musical",s.content],["Materiales",s.material],["Cuaderno",s.note.replace(/^Cuaderno[^:]*:/,"")],["Hito",s.hito.replace(/^Hito: /,"")],["Evidencia",s.ev.replace(/^Evidencia: /,"")],["Repertorio canario",s.canario]]){let p=el("p");p.append(el("strong","",heading+": "),document.createTextNode(body));t.append(p)}t.append(link("https://docs.google.com/document/d/1GPl2pEOgrDsp7VYnSZ5mVBlu48E9jh7lvO6kPQGfHh8/edit","Ver semana vista completa ↗"))}
 function stageRender(){let s=selected;let stage=byId("stage");stage.replaceChildren();let top=el("p","eyebrow",times[step]+" minutos");stage.append(top,el("h2","",stages[step]),el("p","instruction",s.steps[step]));
 if(step===0){let a=el("div","symbols");["●","●","●","●"].forEach(x=>a.append(el("div","symbol",x)));stage.append(a)}
-if(step===2){let block=el("div","symbols");s.symbols.forEach(x=>block.append(el("div","symbol",x)));stage.append(block);stage.append(el("h3","","Escuchas de esta semana"),el("p","","El maestro selecciona los recursos según la consigna. No es necesario reproducirlos todos."),mediaList(s));let c=el("div","callout");c.append(el("strong","","Cancionero canario"),el("p","",s.canario));if(s.canPage)c.append(link(pdf+"#page="+s.canPage,"Abrir página del cancionero ↗"));stage.append(c)}
+if(step===2){let block=el("div","symbols");s.symbols.forEach(x=>block.append(el("div","symbol",x)));stage.append(block);stage.append(el("h3","","Escuchas de esta semana"),el("p","","El maestro selecciona los recursos según la consigna. No es necesario reproducirlos todos."),mediaList(s));let c=el("div","callout");c.append(el("strong","","Cancionero canario"),el("p","",s.canario));if(s.canPage)c.append(link(pdf+"#page="+s.canPage,"Abrir página del cancionero ↗"));stage.append(c);if(s.verses){let verses=el("div","resources");for(const v of s.verses){let card=el("article","resource");card.append(el("h3","",v.title));let p=el("p","",v.lines.join("\n"));p.style.whiteSpace="pre-line";p.style.fontSize="clamp(1rem, 2.4vw, 1.4rem)";p.style.lineHeight="1.6";card.append(p);verses.append(card)}stage.append(verses)}}
 if(step===3){let page=s.page?s.page+1:null;let buttons=el("div","tools");if(page){buttons.append(link(pdf+"#page="+page,"Abrir ficha P"+s.page+" en nueva pestaña","button primary"));let preview=el("button","secondary","Mostrar ficha aquí");preview.type="button";preview.onclick=()=>{let f=el("iframe","pdf-frame");f.title="Cuaderno de música, ficha P"+s.page;f.src=pdf+"#page="+page+"&view=FitH";stage.append(f);preview.disabled=true};buttons.append(preview)}else{for(let p=1;p<=6;p++)buttons.append(link(pdf+"#page="+(p+1),"P"+p,"button secondary"))}buttons.append(link(pdf,"Cuaderno completo (PDF)","button secondary"));stage.append(buttons)}
 if(step===1||step===4){let d=el("details","teacher");d.append(el("summary","","Escuchas, canciones y recursos de esta semana"),mediaList(s));stage.append(d)}
 if(step===4){let c=el("div","callout");c.append(el("strong","","Avanzamos hacia nuestro arreglo"),el("p","",s.hito.replace(/^Hito: /,"")));stage.append(c)}
