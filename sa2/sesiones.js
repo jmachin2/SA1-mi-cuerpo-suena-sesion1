@@ -11,6 +11,12 @@ const sessions=[
     "ev": "Evidencia: Mantiene cuatro pulsos en dos rondas y responde a señales (3.1).",
     "links": [
       {
+        "title": "Vídeo de práctica del pulso · Semana 17",
+        "url": "https://www.youtube.com/watch?v=n5RuQ_8sFI8",
+        "use": "Recurso añadido para la escucha y la práctica del pulso, seleccionado por el docente.",
+        "onlyStep": 2
+      },
+      {
         "title": "Pulso 80 bpm",
         "url": "https://www.youtube.com/watch?v=Hpu9qpS2IrM",
         "use": "marcar cuatro pulsos"
